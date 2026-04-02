@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: alida-ultimate-dashboard
+    env: docker
+    region: ohio
+    plan: starter # ML Dependencies require at least 2GB of RAM during build
+    healthCheckPath: /
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: 1

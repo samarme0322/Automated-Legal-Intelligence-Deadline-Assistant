@@ -1,0 +1,39 @@
+name: ALIDA Ultimate CI/CD Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-ml-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+
+    - name: Install Pip Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Pre-download Machine Learning Models
+      run: |
+        python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
+        python -m spacy download en_core_web_sm
+        
+    - name: Test FastAPI Build Integration
+      run: |
+        export PYTHONUNBUFFERED=1
+        # Run Uvicorn in background
+        uvicorn backend.main:app &
+        sleep 10
+        # Check if the frontend is served correctly without 500 errors
+        curl -f http://127.0.0.1:8000/ || exit 1
+        pkill -f uvicorn
