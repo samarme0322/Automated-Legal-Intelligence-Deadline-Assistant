@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+jinja2
+sumy
+python-multipart
+pydantic
+PyMuPDF
+spacy
+chromadb
+sentence-transformers
+transformers
+torch

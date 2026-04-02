@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALIDA Enterprise V3</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="background-mesh"></div>
+    <div class="container">
+        <header>
+            <h1>ALIDA <span class="highlight">Enterprise</span></h1>
+            <p>Intelligence Pipeline & Deep Data RAG Engine</p>
+        </header>
+
+        <section class="upload-section glass-panel">
+            <div id="drop-zone" class="drop-zone">
+                <div class="upload-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <h2>Drag & Drop Document</h2>
+                <p>Supports Heavy Multi-Page PDFs</p>
+                <input type="file" id="file-input" accept=".pdf" hidden />
+                <button class="btn-primary" onclick="document.getElementById('file-input').click()">Upload & Embed Vector</button>
+            </div>
+            
+            <div id="loading-state" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Extracting Vectors & Generating Charts...</p>
+            </div>
+        </section>
+
+        <section class="dashboard-grid" id="documents-grid">
+            <!-- Skeleton Loader -->
+            <div id="skeleton-loader" class="glass-panel skeleton-card hidden">
+                <div class="skeleton-title"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line short"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Enterprise Analysis Modal -->
+    <div id="analysis-modal" class="modal-overlay hidden">
+        <div class="modal-container glass-panel">
+            <div class="modal-header">
+                <h2 id="modal-title">Document Intelligence</h2>
+                <button class="btn-close" onclick="closeModal()">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Left: Analytics & Charts -->
+                <div class="analytics-pane">
+                    <h3>Document Deep View</h3>
+                    
+                    <div class="summary-highlight-box" id="modal-summary">
+                        <!-- Injected via JS -->
+                    </div>
+                    
+                    <div id="empty-data-state" class="empty-state hidden">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <p style="margin-top:15px; color:#cbd5e1; text-align:center;">No massive institutional relations naturally present.</p>
+                    </div>
+                    
+                    <div id="chart-section" class="hidden">
+                        <div class="chart-row">
+                            <div class="chart-container">
+                                <canvas id="entityChart"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="locationChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="pivot-table-container">
+                            <h4>Extracted Monetary Values & Dates</h4>
+                            <table class="pivot-table" id="pivot-table">
+                                <thead>
+                                    <tr><th>Dates Detected</th><th>Monetary Mentions</th></tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: RAG Chat Interface -->
+                <div class="rag-pane">
+                    <h3>Gemini-Style RAG Assistant</h3>
+                    <div class="chat-window" id="chat-window">
+                        <!-- Chat elements -->
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Ask a question about this document..." onkeypress="if(event.key === 'Enter') sendRAGQuery()" />
+                        <button class="btn-primary small" onclick="sendRAGQuery()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
